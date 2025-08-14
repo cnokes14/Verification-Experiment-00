@@ -81,7 +81,11 @@ module cv32e40s_ex_stage import cv32e40s_pkg::*;
   output logic        ex_valid_o,       // EX stage has valid (non-bubble) data for next stage
   input  logic        wb_ready_i,       // WB stage is ready for new data
 
-  output logic        last_op_o
+  output logic        last_op_o,
+
+  // ADDED FOR VERIFICATION EXPERIMENT
+  input logic [31:0]  result_err_mask_i,
+  output logic [31:0] alu_o
 );
 
   // Ready and valid signals
@@ -227,8 +231,13 @@ module cv32e40s_ex_stage import cv32e40s_pkg::*;
 
     // Result(s)
     .result_o            ( alu_result                    ),
-    .cmp_result_o        ( alu_cmp_result                )
+    .cmp_result_o        ( alu_cmp_result                ),
+
+    // ADDED FOR VERIFICATION EXPERIMENT
+    .result_err_mask_i   ( result_err_mask_i             )
   );
+
+  assign alu_o = alu_result;
 
   ////////////////////////////////////////////////////
   //  ____ _____     __     __  ____  _____ __  __  //

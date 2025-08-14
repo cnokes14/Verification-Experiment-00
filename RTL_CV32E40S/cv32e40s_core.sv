@@ -137,7 +137,11 @@ module cv32e40s_core import cv32e40s_pkg::*;
 
   // CPU control signals
   input  logic                          fetch_enable_i,
-  output logic                          core_sleep_o
+  output logic                          core_sleep_o,
+
+  // ADDED FOR VERIFICATION EXPERIMENT
+  input logic [31:0]  result_err_mask_i,
+  output logic [31:0] alu_o
 );
 
   // No additional hardware performance counters
@@ -727,7 +731,11 @@ module cv32e40s_core import cv32e40s_pkg::*;
     .ex_ready_o                 ( ex_ready                     ),
     .ex_valid_o                 ( ex_valid                     ),
     .wb_ready_i                 ( wb_ready                     ),
-    .last_op_o                  ( last_op_ex                   )
+    .last_op_o                  ( last_op_ex                   ),
+
+    // ADDED FOR VERIFICATION EXPERIMENT
+    .result_err_mask_i          ( result_err_mask_i            ),
+    .alu_o                      ( alu_o                        )
   );
 
   ////////////////////////////////////////////////////////////////////////////////////////

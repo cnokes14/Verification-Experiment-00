@@ -68,7 +68,10 @@ module cv32e40s_alu import cv32e40s_pkg::*;
   // Divider interface towards shifter
   input logic               div_shift_en_i,
   input logic [5:0]         div_shift_amt_i,
-  output logic [31:0]       div_op_b_shifted_o
+  output logic [31:0]       div_op_b_shifted_o,
+
+  // ADDED FOR VERIFICATION EXPERIMENT
+  input logic [31:0]  result_err_mask_i
 );
 
   localparam RV32B_ZBS = (B_EXT == ZBA_ZBB_ZBS) || (B_EXT == ZBA_ZBB_ZBC_ZBS);
@@ -400,6 +403,8 @@ module cv32e40s_alu import cv32e40s_pkg::*;
       default: ;
     endcase
 
+    // ADDED FOR VERIFICATION EXPERIMENT
+    result_o ^= result_err_mask_i;
   end
 
 endmodule
